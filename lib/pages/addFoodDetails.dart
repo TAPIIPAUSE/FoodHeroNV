@@ -9,6 +9,7 @@ import 'package:foodhero/pages/api/ApiUserFood.dart';
 import 'package:foodhero/pages/inventory/inventory.dart';
 import 'package:foodhero/theme.dart';
 import 'package:foodhero/fonts.dart';
+import 'package:foodhero/widgets/addFoodDetails/buildCategoriesField.dart';
 import 'package:foodhero/widgets/cameraScreen.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:camera/camera.dart';
@@ -252,7 +253,8 @@ class _AddFoodDetailsPageState extends State<addFoodDetails> {
   void updateWeightfromSlider() {
     setState(() {
       weightController.text = weight.toString(); // Update the controller's text
-      sendWeight = weight as int;
+      //sendWeight = weight as int;
+      sendWeight = int.parse(weight);
     });
   }
 
@@ -370,8 +372,26 @@ class _AddFoodDetailsPageState extends State<addFoodDetails> {
                         ),
                         SizedBox(height: 16),
                         //buildDropdownField('Categories', "value", Icons.local_dining),
-                        buildCategoriesField(
-                            "Categories", "value", Icons.arrow_drop_down),
+                        //buildCategoriesField("Categories", "value", Icons.arrow_drop_down),
+                        BuildCategoriesField(
+                          label: "Categories",
+                          icon: Icons.arrow_drop_down, // Pass the icon you want
+                          items: itemCategory, // Pass your list of categories
+                          initialValue:
+                              selectedCategory, // Pass the current selected value
+                          onChanged: (String? newValue) {
+                            // This is the callback
+                            // Update your state here, just like you did in the old method
+                            if (newValue != null) {
+                              setState(() {
+                                selectedCategory = newValue;
+                                selectedCategoryIndex = itemCategory.isNotEmpty
+                                    ? itemCategory.indexOf(newValue)
+                                    : 0;
+                              });
+                            }
+                          },
+                        ),
                         buildWhereField('Add to', 'value', Icons.kitchen),
                         buildDateField('Expiration date', ''),
                         buildReminderField('30 April 2024'),
@@ -694,6 +714,7 @@ class _AddFoodDetailsPageState extends State<addFoodDetails> {
                               value: selectedCategory,
                               isExpanded: true,
                               icon: Icon(icon),
+                              dropdownColor: AppTheme.pastelSoftBlue,
                               items: itemCategory.map((String item) {
                                 return DropdownMenuItem<String>(
                                   value: item,

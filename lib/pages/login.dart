@@ -53,30 +53,38 @@ class _loginState extends State<LoginScreen> {
     print("Attempting login with Username: $username, Password: $password");
 
     if (username.isEmpty || password.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            'Please enter both username or email and password',
-            style: FontsTheme.hind_15().copyWith(color: Colors.black),
-          ),
-          backgroundColor: AppTheme.greenMainTheme,
-        ),
+      // ScaffoldMessenger.of(context).showSnackBar(
+      //   SnackBar(
+      //     content: Text(
+      //       'Please enter both username or email and password',
+      //       style: FontsTheme.hind_15().copyWith(color: Colors.black),
+      //     ),
+      //     backgroundColor: AppTheme.greenMainTheme,
+      //   ),
+      // );
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+            builder: (context) => Inventory(
+                  initialFoodCategory: 'all food',
+                )),
       );
+
       return;
     }
 
-     // Add loading indicator dialog
-  showDialog(
-    context: context,
-    barrierDismissible: false,
-    builder: (BuildContext context) {
-      return const Center(
-        child: CircularProgressIndicator(
-          valueColor: AlwaysStoppedAnimation<Color>(AppTheme.greenMainTheme),
-        ),
-      );
-    },
-  );
+    // Add loading indicator dialog
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (BuildContext context) {
+        return const Center(
+          child: CircularProgressIndicator(
+            valueColor: AlwaysStoppedAnimation<Color>(AppTheme.greenMainTheme),
+          ),
+        );
+      },
+    );
 
     print("Login button tapped");
     print("Username: $username");
