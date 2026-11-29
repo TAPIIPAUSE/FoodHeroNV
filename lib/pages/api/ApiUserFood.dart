@@ -66,7 +66,8 @@ class APIFood {
         // }
         final inventoryData = InventoryFoodData.fromJson(res.data);
         print(
-            "Parsed inventory data: ${inventoryData.foodItems.length} foods"); // Debug log
+          "Parsed inventory data: ${inventoryData.foodItems.length} foods",
+        ); // Debug log
         return inventoryData;
       } else {
         throw Exception('Failed to load inventory foods');
@@ -85,7 +86,8 @@ class APIFood {
       SharedPreferences prefs = await SharedPreferences.getInstance();
       final token = prefs.getString('user_token');
       print(
-          'Getting food details for fID: $foodId with token: $token'); // Debug log
+        'Getting food details for fID: $foodId with token: $token',
+      ); // Debug log
 
       final res = await dio.get(
         "$baseurl/getFoodById",
@@ -114,7 +116,8 @@ class APIFood {
         print("Failed to load food details: Status ${res.statusCode}");
         //return null;
         throw Exception(
-            'Failed to load food details, status code: ${res.statusCode}');
+          'Failed to load food details, status code: ${res.statusCode}',
+        );
       }
     } catch (error) {
       print("Error during food detail request: $error"); // Debug log
